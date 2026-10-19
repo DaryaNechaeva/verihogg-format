@@ -543,11 +543,11 @@ auto TokenAnnotator::determineTokenTypes(
       case TK::LocalParamKeyword:
       case TK::GenVarKeyword:
       case TK::EndInterfaceKeyword:
-      case TK::StaticKeyword:
       case TK::AutomaticKeyword:
       case TK::ExtendsKeyword:
       case TK::TypeKeyword:
       case TK::ReturnKeyword:
+      case TK::StaticKeyword:
         ft.type = TokenType::kGeneric;
         continue;
 
