@@ -728,6 +728,7 @@ auto implSpacesRequired(TokenPair p) -> size_t {
   if (right.token.kind == TK::OpenBracket &&
       (left.token.kind == TK::Identifier ||
        left.token.kind == TK::SystemIdentifier ||
+       left.token.kind == TK::NewKeyword ||
        left.token.kind == TK::CloseBracket ||
        left.token.kind == TK::CloseParenthesis)) {
     return 0;
