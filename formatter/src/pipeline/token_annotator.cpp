@@ -595,8 +595,8 @@ auto TokenAnnotator::determineTokenTypes(
       case TK::OrKeyword:
       case TK::AndKeyword:
       case TK::XorKeyword:
-        ft.type =
-            (prev_kind == TK::Dot) ? TokenType::kGeneric : TokenType::kUnknown;
+        ft.type = (prev_kind == TK::Dot) ? TokenType::kArrayReductionMethod
+                                         : TokenType::kUnknown;
         continue;
 
       default:
@@ -737,6 +737,10 @@ auto implSpacesRequired(TokenPair p) -> size_t {
       (left.type == TokenType::kModuleName ||
        left.type == TokenType::kInstanceName)) {
     return 1;
+  }
+  if (right.token.kind == TK::OpenParenthesis &&
+      left.type == TokenType::kArrayReductionMethod) {
+    return 0;
   }
   if (right.token.kind == TK::OpenParenthesis &&
       (left.token.kind == TK::Identifier ||
